@@ -5,9 +5,9 @@
 Work from the game server towards the panel:
 
 1. **GameModeManager's log** (`/csgo/addons/counterstrikesharp/logs/`): lines starting `[Panel]` say whether it's connecting and why it can't.
-2. **`Panel.Enabled`** is `true`, and **`Panel.Url`** is `wss://agent.<your domain>/agent`, with `/agent` at the end.
-3. **`panel-secrets.json`** is next to `GameModeManager.json`, with the server's `Token` and the Cloudflare service token's `AccessClientId` and `AccessClientSecret`.
-4. **cloudflared** is running next to the panel, and the `agent.` hostname points at the panel.
+2. **`Panel.Enabled`** is `true`, and **`Panel.Url`** is your panel's address with `wss://` in front and `/agent` at the end, like `wss://panel.example.com/agent`.
+3. **`panel-secrets.json`** is next to `GameModeManager.json`, with the server's `Token` (and, if Cloudflare Access is in front of the address, the service token's `AccessClientId` and `AccessClientSecret`).
+4. **cloudflared** is running next to the panel, and the tunnel's public hostname points at the panel.
 5. **The token** is still the server's: making a new one under **Site settings → Servers** replaces the old one.
 
 GameModeManager reads its config on a map change, so change map or restart the server after editing it.
@@ -18,7 +18,9 @@ GameModeManager reads its config on a map change, so change map or restart the s
 <summary>Why does http://127.0.0.1:5080 say "400 Bad Request"?</summary>
 <br>
 
-On purpose. Outside Development the panel only answers through the tunnel's https address, so sign-in cookies are never sent without encryption. Open `https://panel.<your domain>` instead. Only `/healthz` answers on 127.0.0.1, for health checks.
+On purpose. Outside Development the panel only answers through its https address, so sign-in cookies are never sent without encryption. Open `https://panel.<your domain>` instead. Only `/healthz` answers on 127.0.0.1, for health checks.
+
+If you get it through your https address too, the panel doesn't trust the proxy in front of it: add the proxy's address to `Panel:TrustedProxies`. See [Other ways to host](https://github.com/nickj609/GameModeManager-WebPanel/wiki/Installation#other-ways-to-host).
 
 </details>
 
